@@ -19,18 +19,20 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -o "ZaddyChatAndroid_1764426129.zip" -d extracted
+          ls -la
+          unzip -o "ZaddyChatAndroid_Starter.zip" -d extracted
           ls -R extracted | head -n 100
+          echo "PROJECT_DIR=$(find extracted -name settings.gradle.kts -exec dirname {} \; | head -n 1)" >> $GITHUB_ENV
+          echo "Found project at $PROJECT_DIR"
 
       - name: Build APK with Gradle
         uses: gradle/gradle-build-action@v3
         with:
           arguments: assembleDebug
-          build-root-directory: extracted/ZaddyChatAndroid
+          build-root-directory: ${{ env.PROJECT_DIR }}
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Zaddy-Chat-APK
-          path: extracted/ZaddyChatAndroid/app/build/outputs/apk/debug/app-debug.apk Zaddy Chat APK
-
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
