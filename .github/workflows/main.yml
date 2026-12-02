@@ -24,8 +24,7 @@ jobs:
           ls -R extracted | head -n 100
           echo "PROJECT_DIR=$(find extracted -name settings.gradle.kts -exec dirname {} \; | head -n 1)" >> $GITHUB_ENV
           echo "Found project at $PROJECT_DIR"
-
-      -       - name: Build APK with Gradle
+- name: Build APK with Gradle
         uses: gradle/gradle-build-action@v3
         with:
           arguments: assembleDebug
